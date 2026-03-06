@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donezo | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-circle-nodes"></i>
+            <span>Donezo</span>
+        </div>
+
+        <p class="nav-label">Menu</p>
+        <nav id="main-nav">
+            <a href="#" class="nav-item active" data-target="dashboard">
+                <div><i class="fas fa-th-large"></i> Dashboard</div>
+            </a>
+            <a href="#" class="nav-item" data-target="tasks">
+                <div><i class="fas fa-tasks"></i> Tasks</div>
+                <span class="nav-badge">12+</span>
+            </a>
+            <a href="#" class="nav-item" data-target="calendar">
+                <div><i class="fas fa-calendar-alt"></i> Calendar</div>
+            </a>
+            <a href="#" class="nav-item" data-target="analytics">
+                <div><i class="fas fa-chart-line"></i> Analytics</div>
+            </a>
+            <a href="#" class="nav-item" data-target="team">
+                <div><i class="fas fa-users"></i> Team</div>
+            </a>
+        </nav>
+
+        <p class="nav-label">General</p>
+        <nav id="gen-nav">
+            <a href="#" class="nav-item" data-target="settings">
+                <div><i class="fas fa-cog"></i> Settings</div>
+            </a>
+            <a href="#" class="nav-item" data-target="help">
+                <div><i class="fas fa-question-circle"></i> Help</div>
+            </a>
+            <a href="#" class="nav-item" data-target="logout">
+                <div><i class="fas fa-sign-out-alt"></i> Logout</div>
+            </a>
+        </nav>
+
+        <div class="mobile-app-card">
+            <i class="fas fa-mobile-alt" style="font-size: 1.5rem; margin-bottom: 10px;"></i>
+            <p style="font-weight: 600; font-size: 0.9rem;">Download our Mobile App</p>
+            <p style="font-size: 0.7rem; opacity: 0.7; margin-top: 4px;">Get easy in another way</p>
+            <button class="btn-download">Download</button>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="header">
+            <div class="search-bar">
+                <i class="fas fa-search" style="color: var(--text-muted);"></i>
+                <input type="text" placeholder="Search task">
+                <span class="search-shortcut">⌘ F</span>
+            </div>
+
+            <div class="header-actions">
+                <div class="action-icon" id="theme-toggle" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="action-icon"><i class="far fa-envelope"></i></div>
+                <div class="action-icon"><i class="far fa-bell"></i></div>
+                <div class="user-profile">
+                    <div class="user-avatar">TM</div>
+                    <div class="user-info">
+                        <p class="user-text-name">Totok Michael</p>
+                        <p class="user-text-email">tmichael20@mail.com</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="view-dashboard" class="app-view active">
+            <div class="content-header">
+                <div>
+                    <h1 style="font-size: 2rem;">Dashboard</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Plan, prioritize, and
+                        accomplish your tasks with ease.</p>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-primary-donezo"><i class="fas fa-plus"></i> Add Project</button>
+                    <button class="btn-secondary-donezo">Import Data</button>
+                </div>
+            </div>
+
+            <div class="dashboard-main-grid">
+                <!-- Row 1: Stat Cards -->
+                <div class="stat-card active">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Projects</span>
+                        <div class="stat-icon"><i class="fas fa-arrow-up-right-from-square"></i></div>
+                    </div>
+                    <div class="stat-value">24</div>
+                    <div class="stat-desc">Increased from last month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Ended Projects</span>
+                        <div class="stat-icon"><i class="fas fa-arrow-up-right-from-square"></i></div>
+                    </div>
+                    <div class="stat-value">10</div>
+                    <div class="stat-desc">Increased from last month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Running Projects</span>
+                        <div class="stat-icon"><i class="fas fa-arrow-up-right-from-square"></i></div>
+                    </div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-desc">Increased from last month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Pending Project</span>
+                        <div class="stat-icon"><i class="fas fa-arrow-up-right-from-square"></i></div>
+                    </div>
+                    <div class="stat-value">2</div>
+                    <div class="stat-desc">On Discuss</div>
+                </div>
+
+                <!-- Row 2: Analytics, Reminders, Projects -->
+                <div class="stat-card span-2">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-size: 1rem;">Project Analytics</h3>
+                        <select
+                            style="border: none; background: #F7FAFC; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;">
+                            <option>This Week</option>
+                        </select>
+                    </div>
+                    <div class="chart-bars">
+                        <div class="bar striped" style="height: 60%;"></div>
+                        <div class="bar solid" style="height: 85%;"></div>
+                        <div class="bar light" style="height: 74%;">
+                            <div class="bar-tooltip" style="display: block;">74%</div>
+                        </div>
+                        <div class="bar solid" style="height: 95%;"></div>
+                        <div class="bar striped" style="height: 65%;"></div>
+                        <div class="bar striped" style="height: 70%;"></div>
+                        <div class="bar striped" style="height: 55%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3 style="font-size: 1rem; margin-bottom: 1.2rem;">Reminders</h3>
+                    <p style="font-weight: 700; font-size: 1.1rem; color: var(--primary-main);">Meeting with Arc Company
+                    </p>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Time: 02.00 pm - 04.00 pm
+                    </p>
+                    <button class="btn-primary-donezo"
+                        style="width: 100%; margin-top: 1.5rem; justify-content: center; height: 48px; border-radius: 16px;">
+                        <i class="fas fa-video"></i> Start Meeting
+                    </button>
+                </div>
+
+                <div class="stat-card">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem;">
+                        <h3 style="font-size: 1rem;">Project</h3>
+                        <button class="btn-secondary-donezo" style="padding: 4px 10px; font-size: 0.75rem;">+
+                            New</button>
+                    </div>
+                    <div class="project-list">
+                        <div class="project-item">
+                            <div class="project-icon" style="background: #667EEA;"><i class="fas fa-code"></i></div>
+                            <div>
+                                <p style="font-size: 0.8rem; font-weight: 700;">Develop API Endpoints</p>
+                                <p style="font-size: 0.65rem; color: var(--text-muted);">Due date: Nov 26, 2024</p>
+                            </div>
+                        </div>
+                        <div class="project-item">
+                            <div class="project-icon" style="background: #38B2AC;"><i class="fas fa-user-plus"></i>
+                            </div>
+                            <div>
+                                <p style="font-size: 0.8rem; font-weight: 700;">Onboarding Flow</p>
+                                <p style="font-size: 0.65rem; color: var(--text-muted);">Due date: Nov 28, 2024</p>
+                            </div>
+                        </div>
+                        <div class="project-item">
+                            <div class="project-icon" style="background: #F6AD55;"><i class="fas fa-palette"></i></div>
+                            <div>
+                                <p style="font-size: 0.8rem; font-weight: 700;">Build Dashboard</p>
+                                <p style="font-size: 0.65rem; color: var(--text-muted);">Due date: Nov 30, 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Collaboration, Progress, Time Tracker -->
+                <div class="stat-card span-2">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h3 style="font-size: 1rem;">Team Collaboration</h3>
+                        <button class="btn-secondary-donezo" style="padding: 6px 12px; font-size: 0.75rem;">+ Add
+                            Member</button>
+                    </div>
+                    <div class="team-table">
+                        <div class="team-row">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="user-avatar" style="width: 32px; height: 32px; background: #FED7D7;">AD
+                                </div>
+                                <div>
+                                    <p style="font-size: 0.8rem; font-weight: 700;">Alexandra Deff</p>
+                                    <p style="font-size: 0.65rem; color: var(--text-muted);">Working on Github Project
+                                        Repository</p>
+                                </div>
+                            </div>
+                            <span class="status-tag status-completed">Completed</span>
+                        </div>
+                        <div class="team-row">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="user-avatar" style="width: 32px; height: 32px; background: #C6F6D5;">EA
+                                </div>
+                                <div>
+                                    <p style="font-size: 0.8rem; font-weight: 700;">Edwin Adenike</p>
+                                    <p style="font-size: 0.65rem; color: var(--text-muted);">Working on Integrate User
+                                        Authentication System</p>
+                                </div>
+                            </div>
+                            <span class="status-tag status-progress">In Progress</span>
+                        </div>
+                        <div class="team-row" style="border-bottom: none;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="user-avatar" style="width: 32px; height: 32px; background: #BEE3F8;">IO
+                                </div>
+                                <div>
+                                    <p style="font-size: 0.8rem; font-weight: 700;">Isaac Oluwatemilorun</p>
+                                    <p style="font-size: 0.65rem; color: var(--text-muted);">Working on Develop Search
+                                        and
+                                        Filter Functionality</p>
+                                </div>
+                            </div>
+                            <span class="status-tag status-pending">Pending</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3 style="font-size: 1rem; margin-bottom: 1rem;">Project Progress</h3>
+                    <div class="gauge-container">
+                        <div class="gauge-ring"></div>
+                        <div class="gauge-progress"></div>
+                        <div class="gauge-value">
+                            <p style="font-size: 1.8rem; font-weight: 700;">41%</p>
+                            <p style="font-size: 0.7rem; color: var(--text-muted);">Project Ended</p>
+                        </div>
+                    </div>
+                    <div
+                        style="display: flex; flex-direction: column; gap: 8px; font-size: 0.65rem; color: var(--text-muted); margin-top: 10px;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span><i class="fas fa-circle" style="color: var(--donezo-green);"></i> Completed</span>
+                            <span><i class="fas fa-circle" style="color: var(--primary-main);"></i> In Progress</span>
+                        </div>
+                        <div style="display: flex; justify-content: center;">
+                            <span><i class="fas fa-slash" style="color: var(--text-muted); margin-right: 5px;"></i>
+                                Pending</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="time-tracker-card">
+                    <h3 style="font-size: 1rem;">Time Tracker</h3>
+                    <div class="time-display" id="time-display">01:24:08</div>
+                    <div class="tracker-controls">
+                        <button class="control-btn btn-pause"><i class="fas fa-pause"></i></button>
+                        <button class="control-btn btn-stop"><i class="fas fa-square"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-tasks" class="app-view" style="display: none;">
+            <div class="content-header">
+                <div>
+                    <h1 style="font-size: 2rem;">Tasks</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Manage your workflow
+                        efficiently.</p>
+                </div>
+                <button class="btn-primary-donezo"><i class="fas fa-plus"></i> Add Task</button>
+            </div>
+            <div class="kanban-board">
+                <div class="kanban-column">
+                    <h3 class="column-title">To Do <span class="badge">3</span></h3>
+                    <div class="kanban-cards">
+                        <div class="k-card">
+                            <span class="k-tag tag-ui">UI Design</span>
+                            <h4 style="margin: 10px 0;">Design Settings Page</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Create a sleek layout for user
+                                preferences.</p>
+                            <div class="k-card-footer">
+                                <div class="user-avatar" style="width:24px;height:24px;font-size:0.6rem;">AD</div>
+                                <span style="font-size: 0.75rem;"><i class="fas fa-clock"></i> Today</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kanban-column">
+                    <h3 class="column-title">In Progress <span class="badge">2</span></h3>
+                    <div class="kanban-cards">
+                        <div class="k-card">
+                            <span class="k-tag tag-dev">Development</span>
+                            <h4 style="margin: 10px 0;">Build Navigation</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Implement SPA routing logic.</p>
+                            <div class="k-card-footer">
+                                <div class="user-avatar" style="width:24px;height:24px;font-size:0.6rem;">TM</div>
+                                <span style="font-size: 0.75rem; color: var(--donezo-green);"><i
+                                        class="fas fa-check"></i> On Track</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kanban-column">
+                    <h3 class="column-title">Done <span class="badge">5</span></h3>
+                    <div class="kanban-cards">
+                        <div class="k-card" style="opacity: 0.7;">
+                            <span class="k-tag tag-planning">Planning</span>
+                            <h4 style="margin: 10px 0;">Project Kickoff</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">Initial requirements gathering.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-calendar" class="app-view" style="display: none;">
+            <div class="content-header">
+                <div>
+                    <h1 style="font-size: 2rem;">Calendar</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Schedule and track your
+                        meetings.</p>
+                </div>
+                <div class="calendar-controls">
+                    <button class="btn-secondary-donezo"><i class="fas fa-chevron-left"></i></button>
+                    <span style="font-weight: 600; font-size: 1.1rem; margin: 0 15px;">November 2024</span>
+                    <button class="btn-secondary-donezo"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="calendar-grid-wrapper stat-card">
+                <div class="calendar-days-header">
+                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="calendar-grid">
+                    <div class="c-cell empty"></div>
+                    <div class="c-cell empty"></div>
+                    <div class="c-cell">1</div>
+                    <div class="c-cell">2</div>
+                    <div class="c-cell">3</div>
+                    <div class="c-cell">4 <div class="c-event event-blue">Design Sync</div>
+                    </div>
+                    <div class="c-cell">5</div>
+                    <div class="c-cell">6</div>
+                    <div class="c-cell">7 <div class="c-event event-green">Deploy</div>
+                    </div>
+                    <div class="c-cell">8</div>
+                    <div class="c-cell">9</div>
+                    <div class="c-cell">10</div>
+                    <div class="c-cell">11</div>
+                    <div class="c-cell active-day">12 <div class="c-event event-orange">Review</div>
+                    </div>
+                    <div class="c-cell">13</div>
+                    <div class="c-cell">14</div>
+                    <div class="c-cell">15</div>
+                    <div class="c-cell">16</div>
+                    <div class="c-cell">17</div>
+                    <div class="c-cell">18</div>
+                    <div class="c-cell">19</div>
+                    <div class="c-cell">20</div>
+                    <div class="c-cell">21</div>
+                    <div class="c-cell">22</div>
+                    <div class="c-cell">23</div>
+                    <div class="c-cell">24</div>
+                    <div class="c-cell">25</div>
+                    <div class="c-cell">26</div>
+                    <div class="c-cell">27</div>
+                    <div class="c-cell">28</div>
+                    <div class="c-cell">29</div>
+                    <div class="c-cell">30</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-analytics" class="app-view" style="display: none;">
+            <div class="content-header">
+                <div>
+                    <h1 style="font-size: 2rem;">Analytics</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Deep dive into your
+                        performance metrics.</p>
+                </div>
+                <select
+                    style="border: 1px solid var(--border-color); background: var(--bg-white); padding: 8px 16px; border-radius: 12px; font-weight: 600;">
+                    <option>Last 30 Days</option>
+                </select>
+            </div>
+            <div class="dashboard-main-grid">
+                <div class="stat-card span-2"
+                    style="height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <h3 style="margin-bottom: 20px;">Velocity Chart</h3>
+                    <div
+                        style="width: 100%; height: 200px; background: linear-gradient(to top, rgba(47, 163, 107, 0.2) 0%, transparent 100%); border-bottom: 2px solid var(--donezo-green); border-left: 2px solid var(--border-color); position: relative;">
+                        <!-- Mock Wave -->
+                        <svg viewBox="0 0 500 150" preserveAspectRatio="none" style="height: 100%; width: 100%;">
+                            <path d="M0,50 C150,150 350,0 500,100 L500,150 L0,150 Z"
+                                style="stroke: none; fill: var(--primary-main); opacity: 0.5;"></path>
+                            <path d="M0,50 C150,150 350,0 500,100"
+                                style="stroke: var(--donezo-green); stroke-width: 4; fill: none;"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="stat-card span-2">
+                    <h3>Top Performing Teams</h3>
+                    <div class="collab-list" style="margin-top: 20px;">
+                        <div class="collab-item"><strong>Frontend</strong> <span class="badge"
+                                style="background:var(--donezo-green);color:white;padding:4px 8px;border-radius:12px;">98%</span>
+                        </div>
+                        <div class="collab-item"><strong>Design</strong> <span class="badge"
+                                style="background:#38B2AC;color:white;padding:4px 8px;border-radius:12px;">94%</span>
+                        </div>
+                        <div class="collab-item"><strong>Backend</strong> <span class="badge"
+                                style="background:#F6AD55;color:white;padding:4px 8px;border-radius:12px;">89%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-team" class="app-view" style="display: none;">
+            <div class="content-header">
+                <div>
+                    <h1 style="font-size: 2rem;">Team Directory</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Manage members and
+                        permissions.</p>
+                </div>
+                <button class="btn-primary-donezo">Invite Member</button>
+            </div>
+            <div class="team-grid">
+                <div class="stat-card" style="text-align: center;">
+                    <div class="user-avatar"
+                        style="width:64px;height:64px;margin:0 auto 15px;background:#FED7D7;font-size:1.5rem;">AD</div>
+                    <h4 style="font-size:1.1rem;">Alexandra Deff</h4>
+                    <p style="color:var(--text-muted);font-size:0.8rem;margin-bottom:15px;">Lead Designer</p>
+                    <button class="btn-secondary-donezo" style="width:100%;padding:8px;">View Profile</button>
+                </div>
+                <div class="stat-card" style="text-align: center;">
+                    <div class="user-avatar"
+                        style="width:64px;height:64px;margin:0 auto 15px;background:#C6F6D5;font-size:1.5rem;">EA</div>
+                    <h4 style="font-size:1.1rem;">Edwin Adenike</h4>
+                    <p style="color:var(--text-muted);font-size:0.8rem;margin-bottom:15px;">Backend Dev</p>
+                    <button class="btn-secondary-donezo" style="width:100%;padding:8px;">View Profile</button>
+                </div>
+                <div class="stat-card" style="text-align: center;">
+                    <div class="user-avatar"
+                        style="width:64px;height:64px;margin:0 auto 15px;background:#BEE3F8;font-size:1.5rem;">IO</div>
+                    <h4 style="font-size:1.1rem;">Isaac Olu</h4>
+                    <p style="color:var(--text-muted);font-size:0.8rem;margin-bottom:15px;">Frontend Dev</p>
+                    <button class="btn-secondary-donezo" style="width:100%;padding:8px;">View Profile</button>
+                </div>
+                <div class="stat-card" style="text-align: center;">
+                    <div class="user-avatar"
+                        style="width:64px;height:64px;margin:0 auto 15px;background:#FBD38D;font-size:1.5rem;">TM</div>
+                    <h4 style="font-size:1.1rem;">Totok Michael</h4>
+                    <p style="color:var(--text-muted);font-size:0.8rem;margin-bottom:15px;">Project Manager</p>
+                    <button class="btn-secondary-donezo" style="width:100%;padding:8px;">View Profile</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-settings" class="app-view" style="display: none;">
+            <div class="content-header">
+                <div>
+                    <h1 style="font-size: 2rem;">Settings</h1>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">Update your preferences.
+                    </p>
+                </div>
+                <button class="btn-primary-donezo">Save Changes</button>
+            </div>
+            <div class="settings-container stat-card" style="display:flex;gap:30px;padding:30px;">
+                <div class="settings-nav"
+                    style="width:200px;border-right:1px solid var(--border-color);padding-right:20px;">
+                    <div class="s-nav-item active">Profile</div>
+                    <div class="s-nav-item">Account</div>
+                    <div class="s-nav-item">Notifications</div>
+                    <div class="s-nav-item">Security</div>
+                </div>
+                <div class="settings-content" style="flex:1;">
+                    <h3 style="margin-bottom:20px;font-size:1.2rem;">Public Profile</h3>
+                    <div style="display:flex;gap:20px;align-items:center;margin-bottom:25px;">
+                        <div class="user-avatar"
+                            style="width:80px;height:80px;font-size:2rem;background:#FBD38D;border:none;">TM</div>
+                        <div>
+                            <button class="btn-secondary-donezo" style="margin-right:10px;">Change Avatar</button>
+                            <button class="btn-secondary-donezo"
+                                style="border-color:transparent;color:var(--text-muted);">Remove</button>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:15px;">
+                        <label style="display:block;margin-bottom:8px;font-weight:600;font-size:0.9rem;">Full
+                            Name</label>
+                        <input type="text" value="Totok Michael"
+                            style="width:100%;padding:12px;border:1px solid var(--border-color);border-radius:8px;background:var(--bg-main);color:var(--text-primary); outline:none;">
+                    </div>
+                    <div class="form-group" style="margin-bottom:15px;">
+                        <label style="display:block;margin-bottom:8px;font-weight:600;font-size:0.9rem;">Email
+                            Address</label>
+                        <input type="email" value="tmichael20@mail.com"
+                            style="width:100%;padding:12px;border:1px solid var(--border-color);border-radius:8px;background:var(--bg-main);color:var(--text-primary); outline:none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const body = document.body;
+
+        // Check for saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+
+            if (isDarkMode) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Simple timer logic for display
+        const display = document.getElementById('time-display');
+        let seconds = 84 * 60 + 8; // 01:24:08
+
+        setInterval(() => {
+            seconds++;
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = seconds % 60;
+            display.textContent = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }, 1000);
+
+        // Navigation Logic
+        const navItems = document.querySelectorAll('.nav-item[data-target]');
+        const appViews = document.querySelectorAll('.app-view');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                const targetId = item.getAttribute('data-target');
+                if (targetId === 'help' || targetId === 'logout') return; // Ignore non-views
+
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+
+                appViews.forEach(view => {
+                    view.style.display = 'none';
+                    view.style.opacity = 0;
+                });
+
+                const targetView = document.getElementById('view-' + targetId);
+                if (targetView) {
+                    targetView.style.display = 'block';
+                    void targetView.offsetWidth; // Trigger reflow for transition
+                    targetView.style.opacity = 1;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
